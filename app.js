@@ -1846,7 +1846,8 @@ function answer(opt, btn) {
   const showHitokoto = q.hitokoto && q.facet === (S.bank.core_facet || '');
   aside.textContent = '';
   if (showHitokoto) phrase(aside, q.hitokoto);
-  else if (q.try) aside.append(h('span', { class: 'v-try-label', text: '試すなら' }), phrase(h('span'), q.try));
+  // a set for a trip can call it something else, as 明日は
+  else if (q.try) aside.append(h('span', { class: 'v-try-label', text: S.bank.try_label || '試すなら' }), phrase(h('span'), q.try));
   aside.hidden = !(showHitokoto || q.try);
   paintSources(q);
   v.hidden = false;
