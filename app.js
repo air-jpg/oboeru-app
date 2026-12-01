@@ -2551,29 +2551,41 @@ function paintCalendar(host) {
 // (asked for on 2026-10-15). Each set's part runs as its own sitting, one
 // after another, so its answers stay in its own file.
 const TOUR_LEN = 12;
+const TOUR_REVIEW_MAX = 6;   // reviews in one sitting over all sets (2026-12-01)
 
 function planTour(sets) {
+  // 2026-12-01 changed: reviews took three a set from the sets with the most
+  // waiting, so three sets with old backlogs filled the twelve and the other
+  // sets never came (asked to fix on 2026-12-01). Now reviews are two a set
+  // and six at most, the sets taken in turn, and the rest are new questions
+  // from sets not yet in this sitting.
   const pool = sets.filter((s) => s.mix !== false);
   const parts = new Map();
   let left = TOUR_LEN;
-  const waiting = pool.map((s) => ({ id: s.id, n: dueIn(s.id) || 0 })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
-  for (const w of waiting) {
-    if (left <= 0) break;
-    const k = Math.min(3, w.n, left);
-    parts.set(w.id, k);
-    left -= k;
-  }
   const at = (readLS(LS.tourAt, 0) || 0) % Math.max(1, pool.length);
   const order = pool.slice(at).concat(pool.slice(0, at));
-  let used = 0;
+  let reviewLeft = Math.min(TOUR_REVIEW_MAX, left);
   for (const s of order) {
-    if (left <= 0) break;
-    const k = Math.min(2, left);
-    parts.set(s.id, (parts.get(s.id) || 0) + k);
+    if (reviewLeft <= 0) break;
+    const n = dueIn(s.id) || 0;
+    if (!n) continue;
+    const k = Math.min(2, n, reviewLeft);
+    parts.set(s.id, k);
+    reviewLeft -= k;
     left -= k;
-    used += 1;
   }
-  writeLS(LS.tourAt, at + used);
+  let reached = 0;
+  for (let pass = 0; pass < 2 && left > 0; pass++) {
+    for (let i = 0; i < order.length && left > 0; i++) {
+      const s = order[i];
+      if (pass === 0 && parts.has(s.id)) continue;
+      const k = Math.min(2, left);
+      parts.set(s.id, (parts.get(s.id) || 0) + k);
+      left -= k;
+      reached = Math.max(reached, i + 1);
+    }
+  }
+  writeLS(LS.tourAt, at + Math.max(1, reached));
   return [...parts].map(([id, n]) => ({ id, n }));
 }
 
