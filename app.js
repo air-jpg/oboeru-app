@@ -899,7 +899,7 @@ function applyTheme() {
     else root.style.removeProperty(v);
   }
   const meta = $('meta-theme');
-  if (meta) meta.content = getComputedStyle(root).getPropertyValue('--paper').trim() || '#FBF7EE';
+  if (meta) meta.content = getComputedStyle(root).getPropertyValue('--paper').trim() || '#FFFFFF';
 }
 
 /* ---------- line breaks ---------- */

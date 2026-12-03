@@ -50,7 +50,7 @@
 
   /* one cream paper for every set; the set's own colour is a tint, and its
      ink and mark come from app.js through the --t- values */
-  --paper: #FBF7EE;
+  --paper: #FFFFFF;   /* 2026-12-03 クリームをやめて白に(本人の決まり: クリームの地は今後ずっと不可) */
   --tint: var(--t-paper, #EDB43C);
   --ink: var(--t-ink, #17140F);
   --mark: var(--t-mark, #AA280E);
@@ -91,7 +91,7 @@
 .title, .prompt, .cover-title, .score, .judge-word, .box-count, .section-title, .side-title { color: var(--ink); }
 
 /* reading at length (the primer, the list): the paper whiter still */
-:root.reading { --paper: #FFFDF8; }
+:root.reading { --paper: #FFFFFF; }
 
 /* .btn and the rest set display, which would otherwise beat the attribute */
 [hidden] { display: none !important; }
