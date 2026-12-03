@@ -1937,7 +1937,7 @@ function moveCard(host, from, to) {
   const frames = dx
     ? [{ transform: `translateX(${dx}px) translateX(-50%) translateY(-10px) rotate(0deg)` }, { transform: rest }]
     : [{ transform: 'translateX(-50%) translateY(-10px) rotate(0deg)' }, { transform: rest }];
-  let easing = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim() || 'ease-out';
+  let easing = getComputedStyle(document.documentElement).getPropertyValue('--settle').trim() || 'ease-out';
   try {
     card.animate(frames, { duration: 760, delay: 220, easing, fill: 'backwards' });
   } catch (e) {
@@ -1971,7 +1971,7 @@ function paintTrail(host, q, from, to) {
   const dx = mid(boxes[from]) - mid(boxes[to]);
   if (reduceMotion()) return;
   const rest = 'translateX(-50%) rotate(-5deg)';
-  let easing = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim() || 'ease-out';
+  let easing = getComputedStyle(document.documentElement).getPropertyValue('--settle').trim() || 'ease-out';
   const frames = dx
     ? [{ transform: `translateX(${dx}px) translateX(-50%) rotate(0deg)` }, { transform: rest }]
     : [{ transform: 'translateX(-50%) translateY(-8px) rotate(0deg)' }, { transform: rest }];

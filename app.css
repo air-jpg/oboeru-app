@@ -72,9 +72,8 @@
   --corner: 4px;
 
   --ease-out: cubic-bezier(0.22, 0.75, 0.2, 1);
-  /* a spring with a touch of bounce, sampled for linear(); iOS "snappy" */
-  --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.281 6.7%, 0.723 13.6%, 0.938 18.1%, 1.017 21.1%,
-                   1.051 23.9%, 1.06 26.5%, 1.051 29.7%, 1.018 36.1%, 1.002 41.9%, 0.996 49.9%, 1);
+  /* 2026-12-03: 跳ね返りをやめ、減速だけの曲線にした(ease-out-quint) */
+  --settle: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-pen: cubic-bezier(0.55, 0.1, 0.25, 1);
   --gutter: 24px;
   --dock-h: 0px;
@@ -225,7 +224,7 @@ body {
   letter-spacing: 0.03em;
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 220ms var(--spring), background-color 160ms var(--ease-out);
+  transition: transform 220ms var(--settle), background-color 160ms var(--ease-out);
 }
 .btn:active:not(:disabled) { transform: scale(0.98); }
 /* the one button that starts or moves on, in the set's own colour */
@@ -482,7 +481,7 @@ body {
   transform: skewY(-24deg);
 }
 /* this sitting's cards, with how many over them */
-.stack-landed { position: relative; --tone: var(--ink); animation: land 760ms var(--spring) both; animation-delay: calc(300ms + var(--k, 0) * 60ms); }
+.stack-landed { position: relative; --tone: var(--ink); animation: land 760ms var(--settle) both; animation-delay: calc(300ms + var(--k, 0) * 60ms); }
 .stack-landed::before {
   content: attr(data-n);
   position: absolute;
@@ -653,7 +652,7 @@ body {
   text-align: left;
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 220ms var(--spring), border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+  transition: transform 220ms var(--settle), border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
 }
 .choice:active:not([data-state]) { transform: scale(0.985); background: var(--press); }
 @media (hover: hover) {
@@ -792,7 +791,7 @@ body {
   white-space: nowrap;
   transform: translateX(-50%) rotate(-5deg);
   transform-origin: bottom center;
-  animation: lift 600ms var(--spring) 120ms both;
+  animation: lift 600ms var(--settle) 120ms both;
 }
 .stage .card.current.long { font-size: 12px; letter-spacing: 0.02em; }
 @keyframes lift { from { transform: translateX(-50%) translateY(30px) rotate(0deg); } }
@@ -913,7 +912,7 @@ body {
   border-radius: 4px 4px 0 0;
   background: var(--ink);
   transform: translateX(var(--from, 0px));
-  animation: hop 640ms var(--spring) 220ms forwards;
+  animation: hop 640ms var(--settle) 220ms forwards;
 }
 @keyframes hop {
   0% { transform: translateX(var(--from, 0px)) translateY(0); }
@@ -1091,7 +1090,7 @@ body {
   font: inherit;
   cursor: pointer;
   transform-origin: bottom left;
-  transition: transform 300ms var(--spring);
+  transition: transform 300ms var(--settle);
 }
 .set.spine:active { transform: rotate(-1deg); }
 /* the set being learned, leaning out of the row on its lower corner, its foot

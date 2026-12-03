@@ -10,8 +10,8 @@
  * The fonts ship with the page as subsets (tools/make_fonts.py) and are in
  * the shell, so the look is the same offline.
  */
-const CACHE = 'obo-cd8a0726';
-const SHELL = ['./', 'index.html', 'app.css?v=cd8a0726', 'app.js?v=cd8a0726', 'schedule.js?v=cd8a0726', 'budoux-ja.js?v=cd8a0726', 'japan-map.js?v=cd8a0726',
+const CACHE = 'obo-35be84c3';
+const SHELL = ['./', 'index.html', 'app.css?v=35be84c3', 'app.js?v=35be84c3', 'schedule.js?v=35be84c3', 'budoux-ja.js?v=35be84c3', 'japan-map.js?v=35be84c3',
                'line-seed-jp-400.woff2', 'line-seed-jp-700.woff2', 'line-seed-jp-800.woff2',
                'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'icon-180.png'];
 
